@@ -12,7 +12,7 @@ class AnomalyDetector:
 
     def _to_vector(self, temperature_c,pressure_kpa, coolant_flow_lmin, neutron_flux_nv):
         return np.array([temperature_c,pressure_kpa,coolant_flow_lmin,neutron_flux_nv],
-                        dtyper="float32",)
+                        dtype="float32",)
     def fit_baseline(self, baseline_readings: list[dict]):
         """Populate the index with known-normal readings."""
         raw = np.array(

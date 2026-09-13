@@ -4,12 +4,18 @@ from sqlalchemy import select
 
 from app.database import init_db, get_session
 from app.models import TelemetryRecord, TelemetryIn
+from app.anomaly import detector
+from app.simulator import generate_baseline_readings
+
 
 app = FastAPI(title="ReactGuard Telemetry Pipeline")
 
 @app.on_event("startup")
 async def on_startup():
     await init_db()
+    baseline = generate_baseline_readings(n=1000)
+    detector.fit_baseline(baseline)
+    print(f"Anomaly detector fitted on {len(baseline)} baseline readings")
 
 @app.post("/api/v1/telemetry")
 async def ingest_telemetry(
