@@ -9,6 +9,7 @@ class AnomalyDetector:
         self.mean = np.zeros(FEATURE_DIM, dtype="float32")
         self.std = np.ones(FEATURE_DIM, dtype="float32")
         self.distance_threshold = distance_threshold
+        self.is_fitted = False
 
     def _to_vector(self, temperature_c,pressure_kpa, coolant_flow_lmin, neutron_flux_nv):
         return np.array([temperature_c,pressure_kpa,coolant_flow_lmin,neutron_flux_nv],
