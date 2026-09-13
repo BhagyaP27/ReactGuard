@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+aiosqlite
+faiss-cpu
+numpy
+pydantic
+pytest
+httpx
+pytest-asyncio
