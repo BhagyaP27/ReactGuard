@@ -1,5 +1,5 @@
 import random
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import argparse
 import time
 import httpx
@@ -12,7 +12,7 @@ def generate_baseline_readings(n: int = 1000, reactor_id: str = "REACTOR-A") -> 
     this is what the FAISS index gets trained on.
     """
     readings = []
-    base_time = datetime.utcnow()
+    base_time = datetime.now(timezone.utc)
 
     for i in range(n):
         reading = {

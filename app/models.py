@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from pydantic import BaseModel, Field
 from sqlalchemy import Column, Integer, String, Float, DateTime
 from sqlalchemy.orm import declarative_base
@@ -21,7 +21,7 @@ class TelemetryRecord(Base):
 
 class TelemetryIn(BaseModel):
     """Pydantic model — what the API accepts."""
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     reactor_id: str
     temperature_c: float
     pressure_kpa: float

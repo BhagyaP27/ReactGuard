@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
@@ -7,15 +8,19 @@ from app.models import TelemetryRecord, TelemetryIn
 from app.anomaly import detector
 from app.simulator import generate_baseline_readings
 
-
-app = FastAPI(title="ReactGuard Telemetry Pipeline")
-
-@app.on_event("startup")
-async def on_startup():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # --- startup ---
     await init_db()
     baseline = generate_baseline_readings(n=1000)
     detector.fit_baseline(baseline)
-    print(f"Anomaly detector fitted on {len(baseline)} baseline readings")
+    print(f"Anomaly detector fitted on {len(baseline)} baseline readings.")
+
+    yield  # app runs while paused here
+
+    # --- shutdown (this is where it'd go) ---
+
+app = FastAPI(title="ReactGuard Telemetry Pipeline", lifespan=lifespan)
 
 @app.post("/api/v1/telemetry")
 async def ingest_telemetry(
